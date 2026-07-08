@@ -23,7 +23,9 @@
     }
   },
   "workspaces": [
-    "apps/*",
+    "apps/backend",
+    "apps/extension",
+    "apps/web",
     "packages/*"
   ]
 }
