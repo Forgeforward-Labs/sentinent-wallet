@@ -28,5 +28,9 @@ export default defineManifest(() => ({
     },
   ],
   permissions: ['storage', 'activeTab', 'tabs', 'sidePanel'],
-  host_permissions: ['https://rpc.bohr.life/*', 'http://localhost:4000/*'],
+  host_permissions: [
+    'https://rpc.bohr.life/*',
+    'http://localhost:4000/*',
+    'https://backend-production-5557.up.railway.app/*',
+  ],
 }));
