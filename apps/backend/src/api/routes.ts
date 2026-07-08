@@ -104,10 +104,11 @@ export async function registerRoutes(app: FastifyInstance) {
     reply.code(204).send();
   });
 
-  app.post<{ Body: { walletAddress: string; chatId: string } }>(
+  app.post<{ Body: { chatId: string } }>(
     "/api/telegram/verify",
     async (request, reply) => {
-      const { walletAddress, chatId } = request.body;
+      const walletAddress = (request as AuthedRequest).walletAddress!;
+      const { chatId } = request.body;
       const delivered = await notify(
         chatId,
         "✅ Sentinel Wallet connected. You'll receive notifications here."

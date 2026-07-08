@@ -14,7 +14,7 @@ export function TelegramSetup({ state, onDone }: { state: WalletState; onDone: (
     setError(null);
     setBusy(true);
     try {
-      const result = await agentApi.verifyTelegram({ walletAddress: state.eoaAddress, chatId });
+      const result = await agentApi.verifyTelegram({ chatId });
       if (!result.verified) { setError(result.error ?? "Could not verify. Did you /start the bot?"); return; }
       await callBackground({ type: "SET_TELEGRAM_CHAT_ID", chatId });
       onDone("dashboard");

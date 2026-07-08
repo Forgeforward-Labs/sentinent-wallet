@@ -77,7 +77,7 @@ export const agentApi = {
 
   deleteAgent: (id: string) => request<void>(`/api/agents/${id}`, { method: "DELETE" }),
 
-  verifyTelegram: (params: { walletAddress: string; chatId: string }) =>
+  verifyTelegram: (params: { chatId: string }) =>
     request<{ verified: boolean; error?: string }>("/api/telegram/verify", {
       method: "POST",
       body: JSON.stringify(params),
