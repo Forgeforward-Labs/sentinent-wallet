@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { callBackground } from "../../lib/rpc";
+import { agentApi } from "../../lib/agent-api";
 import { explorerAddressUrl } from "../../lib/chain";
 import type { WalletState } from "../../lib/messages";
 import type { View } from "../../lib/navigation";
@@ -10,6 +11,25 @@ export function Settings({ state, onLocked, onNavigate }: { state: WalletState; 
   const [error, setError] = useState<string | null>(null);
   const [showExport, setShowExport] = useState(false);
   const [connectedOrigins, setConnectedOrigins] = useState<string[]>([]);
+  const [chatId, setChatId] = useState(state.telegramChatId ?? "");
+  const [telegramBusy, setTelegramBusy] = useState(false);
+  const [telegramMsg, setTelegramMsg] = useState<string | null>(null);
+
+  async function handleSaveChatId() {
+    if (!chatId.trim()) return;
+    setTelegramBusy(true);
+    setTelegramMsg(null);
+    try {
+      const result = await agentApi.verifyTelegram({ chatId: chatId.trim() });
+      if (!result.verified) { setTelegramMsg(result.error ?? "Failed"); return; }
+      await callBackground({ type: "SET_TELEGRAM_CHAT_ID", chatId: chatId.trim() });
+      setTelegramMsg("Connected");
+    } catch (err) {
+      setTelegramMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setTelegramBusy(false);
+    }
+  }
 
   function loadOrigins() {
     callBackground<string[]>({ type: "GET_CONNECTED_ORIGINS" }).then(setConnectedOrigins);
@@ -62,19 +82,32 @@ export function Settings({ state, onLocked, onNavigate }: { state: WalletState; 
             {shortAddr(state.sentinelAddress)}
           </a>
         </div>
-        <div className="settings-row">
-          <span className="settings-label">Telegram</span>
-          <span className="settings-value" style={{ color: state.telegramChatId ? "var(--accent)" : "var(--text-faint)" }}>
-            {state.telegramChatId ? "Connected" : "Not connected"}
-          </span>
+        <div className="settings-row" style={{ alignItems: "flex-start", flexDirection: "column", gap: 8 }}>
+          <span className="settings-label">Telegram Chat ID</span>
+          <div style={{ display: "flex", gap: 6, width: "100%" }}>
+            <input
+              className="input"
+              style={{ flex: 1, fontSize: 12, padding: "6px 10px" }}
+              placeholder="Chat ID"
+              value={chatId}
+              onChange={(e) => setChatId(e.target.value)}
+            />
+            <button
+              className="btn btn-secondary"
+              style={{ padding: "6px 12px", fontSize: 12, whiteSpace: "nowrap" as const }}
+              disabled={telegramBusy || !chatId.trim()}
+              onClick={handleSaveChatId}
+            >
+              {telegramBusy ? "..." : "Save"}
+            </button>
+          </div>
+          {telegramMsg && (
+            <span style={{ fontSize: 11, color: telegramMsg === "Connected" ? "var(--accent)" : "var(--danger)" }}>
+              {telegramMsg}
+            </span>
+          )}
         </div>
       </div>
-
-      {!state.telegramChatId && (
-        <button className="btn btn-secondary" style={{ marginBottom: 14 }} onClick={() => onNavigate("telegram-setup")}>
-          Connect Telegram
-        </button>
-      )}
 
       <div className="card-sm" style={{ marginBottom: 14 }}>
         <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-dim)", textTransform: "uppercase" as const, letterSpacing: "0.04em", marginBottom: 10 }}>
