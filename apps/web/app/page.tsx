@@ -150,9 +150,11 @@ export default function Home() {
         </div>
 
         <div className={styles.heroShot}>
-          <span className={`${styles.heroShotLabel} ${styles.mono}`}>
-            product screenshot — extension dashboard
-          </span>
+          <img
+            src="/dashboard.png"
+            alt="Sentinel Wallet dashboard showing balance, quick actions, and active trading and notification agents"
+            className={styles.heroShotImg}
+          />
         </div>
       </section>
 

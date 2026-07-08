@@ -166,30 +166,18 @@
 }
 
 .heroShot {
-  width: 100%;
-  max-width: 900px;
-  height: 480px;
+  width: 360px;
+  max-width: 100%;
   border-radius: 20px;
   border: 1px solid oklch(30% 0.018 250);
-  background: repeating-linear-gradient(
-    135deg,
-    oklch(20% 0.014 250),
-    oklch(20% 0.014 250) 12px,
-    oklch(22% 0.015 250) 12px,
-    oklch(22% 0.015 250) 24px
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
   box-shadow: 0 40px 100px -30px oklch(0% 0 0 / 0.5);
 }
 
-.heroShotLabel {
-  font-size: 13px;
-  color: oklch(55% 0.012 250);
-  background: oklch(15% 0.012 250 / 0.7);
-  padding: 8px 16px;
-  border-radius: 8px;
+.heroShotImg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* STATS STRIP */
@@ -798,7 +786,7 @@
   }
 
   .heroShot {
-    height: 320px;
+    width: 300px;
   }
 
   .section,
