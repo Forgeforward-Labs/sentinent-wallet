@@ -16,6 +16,14 @@ export function AgentList({ onNavigate }: { onNavigate: (view: View) => void }) 
 
   useEffect(load, []);
 
+  function optimisticStatus(id: string, status: string) {
+    setAgents((prev) => prev.map((a) => (a.id === id ? { ...a, status } : a)));
+  }
+
+  function optimisticRemove(id: string) {
+    setAgents((prev) => prev.filter((a) => a.id !== id));
+  }
+
   return (
     <div className="view">
       <div className="section-header">
@@ -44,9 +52,9 @@ export function AgentList({ onNavigate }: { onNavigate: (view: View) => void }) 
         <AgentCard
           key={agent.id}
           agent={agent}
-          onPause={() => agentApi.pauseAgent(agent.id).then(load)}
-          onResume={() => agentApi.resumeAgent(agent.id).then(load)}
-          onDelete={() => agentApi.deleteAgent(agent.id).then(load)}
+          onPause={() => { optimisticStatus(agent.id, "paused"); agentApi.pauseAgent(agent.id).catch(load); }}
+          onResume={() => { optimisticStatus(agent.id, "watching"); agentApi.resumeAgent(agent.id).catch(load); }}
+          onDelete={() => { optimisticRemove(agent.id); agentApi.deleteAgent(agent.id).catch(load); }}
           onOpen={() => onNavigate({ name: "agent-detail", agentId: agent.id })}
         />
       ))}

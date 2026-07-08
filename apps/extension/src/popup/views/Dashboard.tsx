@@ -148,9 +148,18 @@ export function Dashboard({
         <AgentCard
           key={agent.id}
           agent={agent}
-          onPause={() => agentApi.pauseAgent(agent.id).then(onRefresh)}
-          onResume={() => agentApi.resumeAgent(agent.id).then(onRefresh)}
-          onDelete={() => agentApi.deleteAgent(agent.id).then(onRefresh)}
+          onPause={() => {
+            setAgents((prev) => prev.map((a) => a.id === agent.id ? { ...a, status: "paused" } : a));
+            agentApi.pauseAgent(agent.id).catch(onRefresh);
+          }}
+          onResume={() => {
+            setAgents((prev) => prev.map((a) => a.id === agent.id ? { ...a, status: "watching" } : a));
+            agentApi.resumeAgent(agent.id).catch(onRefresh);
+          }}
+          onDelete={() => {
+            setAgents((prev) => prev.filter((a) => a.id !== agent.id));
+            agentApi.deleteAgent(agent.id).catch(onRefresh);
+          }}
           onOpen={() => onNavigate({ name: "agent-detail", agentId: agent.id })}
         />
       ))}
