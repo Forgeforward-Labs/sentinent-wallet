@@ -1,5 +1,5 @@
 import { getAddress } from "viem";
-import { BDEX_V2, bdexPairAbi, getDeployedAddresses } from "@repo/config";
+import { BDEX_V2, bdexPairAbi, getDeployedAddresses } from "../lib/config.js";
 import { publicClient } from "../lib/chain.js";
 
 /// Reads the DemoToken/WBOT pair reserves and returns the price of DemoToken

@@ -1,5 +1,5 @@
 import { formatEther, formatUnits } from "viem";
-import { erc20Abi } from "@repo/config";
+import { erc20Abi } from "../lib/config.js";
 import { publicClient } from "../lib/chain.js";
 
 export async function getNativeBalance(address: string): Promise<number> {

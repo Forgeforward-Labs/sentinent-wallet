@@ -1,6 +1,6 @@
 import { createPublicClient, createWalletClient, http, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { bohrTestnet } from "@repo/config";
+import { bohrTestnet } from "./config.js";
 import { env } from "./env.js";
 
 export const publicClient = createPublicClient({

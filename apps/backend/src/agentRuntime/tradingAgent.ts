@@ -1,5 +1,5 @@
 import { encodeFunctionData, parseEther, formatEther } from "viem";
-import { BDEX_V2, bdexRouterAbi, erc20Abi, sentinelWalletAbi, getDeployedAddresses } from "@repo/config";
+import { BDEX_V2, bdexRouterAbi, erc20Abi, sentinelWalletAbi, getDeployedAddresses } from "../lib/config.js";
 import { publicClient, walletClientFromPrivateKey, explorerTxUrl } from "../lib/chain.js";
 import { decryptSecret } from "../lib/crypto.js";
 import { getDemoTokenPriceInBot } from "../watchers/price.js";
