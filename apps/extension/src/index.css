@@ -1,0 +1,84 @@
+:root {
+  /* Backgrounds */
+  --bg-base:    oklch(16% 0.012 250);
+  --bg-app:     oklch(19% 0.014 250);
+  --bg-chrome:  oklch(20% 0.014 250);
+  --bg-input:   oklch(24% 0.016 250);
+  --bg-item:    oklch(22% 0.015 250);
+  --bg-hover:   oklch(26% 0.016 250);
+
+  /* Borders */
+  --border-faint:  oklch(26% 0.016 250);
+  --border-light:  oklch(28% 0.018 250);
+  --border:        oklch(30% 0.02 250);
+  --border-mid:    oklch(32% 0.02 250);
+  --border-strong: oklch(34% 0.02 250);
+
+  /* Text */
+  --text-heading: oklch(94% 0.006 250);
+  --text-hi:      oklch(92% 0.006 250);
+  --text:         oklch(88% 0.006 250);
+  --text-sub:     oklch(85% 0.006 250);
+  --text-muted:   oklch(62% 0.012 250);
+  --text-dim:     oklch(58% 0.012 250);
+  --text-faint:   oklch(52% 0.012 250);
+
+  /* Accent — green */
+  --accent:           oklch(78% 0.16 155);
+  --accent-dark:      oklch(16% 0.012 250);
+  --accent-text:      oklch(80% 0.14 155);
+  --accent-text-dim:  oklch(70% 0.02 155);
+  --accent-bg:        oklch(23% 0.02 155);
+  --accent-bg-mid:    oklch(26% 0.03 155);
+  --accent-border:    oklch(32% 0.03 155);
+  --accent-border-mid:oklch(34% 0.04 155);
+
+  /* Danger — red */
+  --danger:        oklch(72% 0.15 25);
+  --danger-bg:     oklch(26% 0.05 25);
+  --danger-border: oklch(38% 0.06 25);
+
+  /* Warning — amber */
+  --warning:        oklch(78% 0.13 80);
+  --warning-bg:     oklch(24% 0.02 80 / 0.5);
+  --warning-border: oklch(34% 0.03 80);
+
+  /* Typography */
+  --font-sans: 'Manrope', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-base);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes sentinel-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+@keyframes sentinel-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
