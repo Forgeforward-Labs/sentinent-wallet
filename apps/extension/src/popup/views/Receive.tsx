@@ -1,5 +1,6 @@
 import type { WalletState } from "../../lib/messages";
 import type { View } from "../../lib/navigation";
+import { AddressQRCode } from "../components/AddressQRCode";
 
 export function Receive({ state, onNavigate }: { state: WalletState; onNavigate: (view: View) => void }) {
   const address = state.activeAccount === "sentinel" ? state.sentinelAddress : state.eoaAddress;
@@ -23,9 +24,13 @@ export function Receive({ state, onNavigate }: { state: WalletState; onNavigate:
         Send BOT or any supported asset to this address. Funds arrive directly in your Sentinel wallet.
       </p>
 
-      <div className="qr-placeholder" style={{ width: 150, height: 150, margin: "0 auto 20px" }}>
-        QR code
-      </div>
+      {address ? (
+        <AddressQRCode value={address} size={150} />
+      ) : (
+        <div className="qr-placeholder" style={{ width: 150, height: 150, margin: "0 auto 20px" }}>
+          No address
+        </div>
+      )}
 
       <div className="key-card">
         <div className="key-card-label">
